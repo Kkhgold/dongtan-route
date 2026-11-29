@@ -2,8 +2,8 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>12/23 홍어 모임</title>
-<meta property="og:title" content="12/23(수) 19:00 홍어 모임 · 교대·양재">
-<meta property="og:description" content="홍어집 3곳 · 부천(지하철)·판교(지하철)·동탄(버스) 출발별 길안내와 출발 시각">
+<meta property="og:title" content="12/23(수) 19:00 홍어 모임 · 교대역 갯마을">
+<meta property="og:description" content="교대역 갯마을 · 부천·판교·한양대(지하철)·동탄(버스) 출발별 길안내와 출발 시각">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* 레이아웃: 출발지 탭 → 홍어집 선택 → 시간표(타임라인). 한 줄 세로 흐름 */
@@ -21,7 +21,8 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);lin
 h2{font-family:var(--display);font-weight:400;font-size:21px;margin:0}
 .lede{margin:0;color:var(--sub)}.lede b{color:var(--ink)}
 .sec{display:grid;gap:10px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tabs button{appearance:none;font:inherit;font-weight:700;font-size:16px;padding:12px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;gap:2px}
 .tabs button small{font-weight:400;font-size:12px;color:var(--sub)}
 .tabs button[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:var(--plum-ink)}
@@ -68,6 +69,18 @@ td b{color:var(--accent)}
 .replay{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:12px;appearance:none;font:inherit;font-weight:700;font-size:13px;border:0;border-radius:20px;padding:8px 14px;background:var(--plum);color:var(--plum-ink);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,70%);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;min-height:170px}
+.gal figure{margin:0;scroll-snap-align:start;position:relative;border-radius:12px;overflow:hidden;background:var(--soft);aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 5px;font-size:11px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.gal figcaption a{color:#fff}
+.gal .ph0{display:grid;place-items:center;color:var(--sub);font-size:13px}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+.menu .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.menu .row:last-child{border-bottom:0}
+.menu .row span:last-child{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;white-space:nowrap}
+.menu .row small{display:block;font-size:12px;color:var(--sub);font-weight:400}
+.menu h3{font-size:13px;color:var(--sub);margin:10px 0 0;font-weight:500}
 .info{display:grid;gap:4px;font-size:13px;color:var(--sub)}
 .info b{color:var(--ink)}
 .foot{font-size:12px;color:var(--sub);display:grid;gap:4px}.foot p{margin:0}
@@ -76,8 +89,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div class="mapbox"><div id="map"></div><div class="toast" id="toast"></div><button class="replay" id="replay">▶ 다시 재생</button></div>
 <header>
   <div class="eyebrow">12월 23일 (수) · 19:00 · 6명</div>
-  <h1>교대·양재 홍어 모임</h1>
-  <p class="lede">홍어집 3곳과 <b>부천(지하철)</b>·<b>판교(지하철)</b>·<b>동탄(버스)</b> 출발 길안내예요. 출발지를 고르면 집마다 <b>몇 시에 나서야 18:50에 도착하는지</b> 보여 줘요.</p>
+  <h1>교대역 갯마을 홍어 모임</h1>
+  <p class="lede">장소는 <b>교대역 갯마을</b>(남도음식·홍어)이에요. <b>부천</b>·<b>판교</b>·<b>한양대</b>(지하철), <b>동탄</b>(버스) 출발 길안내예요. 출발지를 고르면 <b>몇 시에 나서야 18:50에 도착하는지</b> 보여 줘요.</p>
 </header>
 
 <section class="sec" aria-labelledby="h-o">
@@ -86,15 +99,37 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </section>
 
 <section class="sec" aria-labelledby="h-r">
-  <h2 id="h-r">홍어집</h2>
+  <h2 id="h-r">모임 장소</h2>
   <div class="rs" id="rs"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-p">
+  <h2 id="h-p">갯마을 사진</h2>
+  <div class="gal" id="gal"><div class="ph0">사진 불러오는 중…</div></div>
+</section>
+
+<section class="sec" aria-labelledby="h-m">
+  <h2 id="h-m">메뉴 · 가격</h2>
+  <div class="menu">
+    <h3>갯마을 (리뷰·구글 지도 기준)</h3>
+    <div class="row"><span>홍어회 · 홍어삼합 · 홍어전<small>대표 메뉴 · 가격은 예약 때 확인</small></span><span>전화 문의</span></div>
+    <div class="row"><span>민어회 (제철)<small>리뷰: "좀 비싸지만 아주 맛있다"</small></span><span>90,000원</span></div>
+    <div class="row"><span>병어·전어 세꼬시, 꼬막, 낙지<small>제철 메뉴</small></span><span>전화 문의</span></div>
+    <div class="row"><span>짱뚱어탕 · 생대구탕 · 하모 샤브<small>식사·탕</small></span><span>전화 문의</span></div>
+    <div class="row"><span>1인 예산 (구글 지도)<small>토하젓 등 반찬 리필 가능 (리뷰)</small></span><span>2만~5만 원</span></div>
+    <h3>참고 · 근처 남도집 시세</h3>
+    <div class="row"><span>홍어삼합<small>서초 민어사랑 10만 · 논현 삼호짱뚱이(국내산) 8만</small></span><span>8만~10만 원</span></div>
+    <div class="row"><span>민어회 (소) · 민어전<small>서초 민어사랑</small></span><span>각 70,000원</span></div>
+    <div class="row"><span>6명 예상 (삼합 大 + 회 1 + 탕, 술 별도)<small>추정값이에요</small></span><span>약 30만 원</span></div>
+  </div>
+  <p class="foot" style="margin:0">갯마을 메뉴판 가격은 온라인에 공개된 게 없어요. 예약 전화(☎ 02-588-8991) 때 홍어삼합 가격과 6명 코스를 물어보세요.</p>
 </section>
 
 <section class="plan" id="plan" aria-live="polite"></section>
 
 <section class="sec" aria-labelledby="h-s">
   <h2 id="h-s">한눈에 보기 · 늦어도 이때 출발</h2>
-  <div class="tbl"><table><thead><tr><th>출발</th><th id="th0"></th><th id="th1"></th><th id="th2"></th></tr></thead><tbody id="sum"></tbody></table></div>
+  <div class="tbl"><table><thead><tr><th>출발</th><th>늦어도 출발</th><th>소요</th><th>경로</th></tr></thead><tbody id="sum"></tbody></table></div>
 </section>
 
 
@@ -108,26 +143,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <script>
 const P={bucheon:[37.48409,126.7828],sosa:[37.48275,126.79565],yeokgok:[37.48514,126.81162],onsu:[37.49215,126.82363],oryu:[37.4944,126.84455],gaebong:[37.4947,126.8585],guil:[37.49623,126.87091],guro:[37.50318,126.88204],sindorim:[37.50881,126.89121],
 daerim:[37.4925,126.89496],gudi:[37.48521,126.90159],sindaebang:[37.48752,126.91328],sillim:[37.48427,126.92968],bongcheon:[37.48248,126.94157],snu:[37.48121,126.95271],nakseongdae:[37.47712,126.96342],sadang:[37.47657,126.98165],bangbae:[37.48151,126.99764],seocho:[37.49184,127.00769],gyodae:[37.4934,127.0142],
+hanyang:[37.555596,127.043686],ttukseom:[37.54717,127.04742],seongsu:[37.54457,127.05592],konkuk:[37.5404,127.06925],guui:[37.537,127.08578],gangbyeon:[37.5351,127.09462],jamsilnaru:[37.5207,127.1037],jamsil:[37.51326,127.10013],jamsilsaenae:[37.5118,127.08612],sports:[37.51095,127.07361],samseong:[37.50887,127.06317],seolleung:[37.50444,127.04898],yeoksam:[37.50065,127.03643],
 nambu:[37.48492,127.01629],yangjae:[37.48448,127.03405],pangyo:[37.39478,127.11116],cheonggye:[37.44821,127.05473],forest:[37.46991,127.0384],gangnam:[37.4979,127.0276],sinnonhyeon:[37.50472,127.02538],
 metapolis:[37.20242,127.06703],giheungdt:[37.21658,127.09722],singal:[37.29002,127.10366],jukjeon:[37.32634,127.10315],seoultg:[37.36523,127.10328],pangyoic:[37.39556,127.10299],geumto:[37.4205,127.0905],cgw:[37.448,127.056],yangjaeic:[37.46349,127.03972],seochoic:[37.48338,127.02608],kcc:[37.4900,127.0268],tworld:[37.49493,127.02892]};
 const G=ks=>ks.map(k=>typeof k==="string"?P[k]:k);
 const L1=G(["bucheon","sosa","yeokgok","onsu","oryu","gaebong","guil","guro","sindorim"]),L2=G(["sindorim","daerim","gudi","sindaebang","sillim","bongcheon","snu","nakseongdae","sadang","bangbae","seocho","gyodae"]);
+const L2E=G(["hanyang","ttukseom","seongsu","konkuk","guui","gangbyeon","jamsilnaru","jamsil","jamsilsaenae","sports","samseong","seolleung","yeoksam","gangnam","gyodae"]);
 const BUS=G(["metapolis",[37.205,127.079],"giheungdt","singal","jukjeon","seoultg","pangyoic","geumto","cgw","yangjaeic","seochoic","kcc","sinnonhyeon","tworld"]);
 const ARR=18*60+50; // 18:50 도착 목표 (19:00 모임)
 const C={l1:"var(--l1)",l2:"var(--l2)",l3:"var(--l3)",sbd:"var(--sbd)",bus:"var(--bus)",walk:"var(--walk)"};
 const R=[
- {k:"hn",name:"홍낙제",st:"교대역",stLL:[37.4934,127.0142],ll:[37.495905,127.015165],walk:5,walkTxt:"교대역에서 북쪽 약 300m",
-  r:4.3,n:42,price:"1인 2만~8만 원",tel:null,hours:"영업시간은 전화로 확인",addr:"서초구 서초중앙로26길 17 1층",
-  note:"남도음식 전문 · 룸 있음 · 리뷰: '홍어삼합이 기가 막히다', '가격은 싸지 않음'",url:"https://maps.google.com/?cid=8955338710064770240"},
- {k:"hs",name:"흑산도홍어 (양재)",st:"양재역",stLL:[37.4844,127.0344],ll:[37.481467,127.038557],walk:8,walkTxt:"양재역에서 남동쪽 약 500m",
-  r:4.8,n:6,price:"가격 정보 없음 (리뷰: 비싼 편)",tel:"02-6053-4566",hours:"매일 11:00~21:30",addr:"서초구 양재동 15-15 1층",
-  note:"국산 홍어 · 사장님이 부위별로 설명 · 리뷰: '인생 홍어집' · 21:30 마감",url:"https://maps.google.com/?cid=4784390864591671180"},
- {k:"yg",name:"양재골홍어",st:"양재역",stLL:[37.4844,127.0344],ll:[37.483328,127.038006],walk:5,walkTxt:"양재역에서 동쪽 약 350m",
-  r:3.9,n:76,price:"1인 3만~8만 원 · 홍어삼합 65,000원 (리뷰)",tel:"02-572-4517",hours:"매일 11:30~22:00",addr:"양재역 동쪽 골목",
-  note:"작고 시끄러운 동네 홍어집 · 홍어탕 기본 제공 · 손님 많으면 응대가 퉁명스럽다는 리뷰도 있음",url:"https://maps.google.com/?cid=12955752029329240788"}];
+ {k:"gm",name:"갯마을",st:"교대역",stLL:[37.4934,127.0142],ll:[37.493763,127.016333],walk:4,walkTxt:"교대역에서 강남 방향(동쪽) 약 200m 골목",
+  r:3.8,n:68,price:"1인 2만~5만 원 · 민어회 9만 원 (리뷰)",tel:"02-588-8991",hours:"영업시간은 전화로 확인",addr:"서초구 서초대로54길 9-10",
+  note:"남도음식 전문 · 홍어회·삼합·홍어전, 꼬막, 제철 민어·병어·전어, 짱뚱어탕, 과메기 · 리뷰: '홍어전 최고 김치 최고', '토하젓 반찬이 일품', '화장실은 좀 불편'",url:"https://maps.google.com/?cid=7132275285198802590"}];
 const O={
  bc:{n:"부천",how:"지하철",from:"부천역",q:"부천역"},
  pg:{n:"판교",how:"지하철",from:"판교역",q:"판교역"},
+ hy:{n:"한양대",how:"지하철",from:"한양대역",q:"한양대역"},
  dt:{n:"동탄",how:"버스",from:"메타폴리스 정류장",q:"메타폴리스 정류장 동탄"}};
 // 단계: [색, 배지, 제목, 설명, 분, 점선?]
 function steps(o,r){const w=["walk","도보",`${r.st} → ${r.name}`,r.walkTxt,r.walk,1,[r.stLL,r.ll]];
@@ -137,13 +169,14 @@ function steps(o,r){const w=["walk","도보",`${r.st} → ${r.name}`,r.walkTxt,r
  if(o==="pg"){const a=[["sbd","신분당선","판교역 승차","강남·신사 방면",4,0,[P.pangyo]],["sbd","신분당선","판교 → 양재","3정거장 (청계산입구·양재시민의숲 경유)",10,0,G(["pangyo","cheonggye","forest","yangjae"])]];
   if(r.st==="양재역")return [...a,w];
   return [...a,["l3","환승","양재에서 3호선","교대·대화 방면 승강장",5,0,[P.yangjae]],["l3","3호선","양재 → 교대","2정거장 (남부터미널 경유)",4,0,G(["yangjae","nambu","gyodae"])],w];}
+ if(o==="hy")return [["l2","2호선","한양대역 승차","성수·잠실·강남 방면 (외선)",4,0,[P.hanyang]],["l2","2호선","한양대 → 교대","14정거장 (성수·잠실·삼성·강남 경유) · 갈아타기 없음",30,0,L2E],w];
  const a=[["bus","M4403","메타폴리스(중) 정류장 승차","동탄1 · 신논현·강남역 방면 · 배차 5~30분",10,0,[P.metapolis]],["bus","M4403","경부고속도로 → 강남역티월드 (종점) 하차","신논현역 지나 종점 · 연말 저녁엔 더 걸릴 수 있음",65,1,BUS]];
  if(r.st==="교대역")return [...a,["l2","환승","강남역 2호선","교대·사당 방면 승강장",7,0,[P.tworld,P.gangnam]],["l2","2호선","강남 → 교대","1정거장",2,0,G(["gangnam","gyodae"])],w];
  return [...a,["sbd","환승","강남역 신분당선","양재·광교 방면 승강장",7,0,[P.tworld,P.gangnam]],["sbd","신분당선","강남 → 양재","1정거장",2,0,G(["gangnam","yangjae"])],w];}
 const tot=s=>s.reduce((p,x)=>p+x[4],0);
 const hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`;
 const dir=(o,r)=>"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(O[o].q)+"&destination="+encodeURIComponent(r.name.replace(/ \(.+\)/,"")+" "+r.addr)+"&travelmode=transit";
-let cur={o:"bc",r:"hn"};
+let cur={o:"bc",r:"gm"};
 try{const s=JSON.parse(localStorage.getItem("hongeo")||"null");if(s&&O[s.o]&&R.find(x=>x.k===s.r))cur=s}catch(e){}
 function save(){try{localStorage.setItem("hongeo",JSON.stringify(cur))}catch(e){}}
 
@@ -155,13 +188,12 @@ function render(){
  const r=R.find(x=>x.k===cur.r),s=steps(cur.o,r),t=tot(s);let m=ARR-t;
  const li=s.map(x=>{const row=`<li class="${x[5]?"dash":""}" style="--c:${C[x[0]]}"><div class="t">${hm(m)}</div><div class="rail"></div><div class="b"><b><span class="badge">${x[1]}</span>${x[2]}</b><span>${x[3]} · ${x[4]}분</span></div></li>`;m+=x[4];return row}).join("")+
   `<li style="--c:var(--accent)"><div class="t">${hm(ARR)}</div><div class="rail"></div><div class="b"><b>🐟 ${r.name} 도착</b><span>19:00 모임 · 10분 여유</span></div></li>`;
- const alt=cur.o==="dt"?`<div class="alt"><b>동탄2·동탄역 쪽이면 M4434</b>: SRT 동탄역 정류장에서 타고 강남역 중앙차로에서 내려요. 평일 오후 기점(호수자이) 출발이 15:40 · 16:50 · 18:00이라 <b>16:50 차</b>(동탄역 정류장 약 17:00)를 타야 해요. 18:00 차는 늦어요. 강남역에서는 위와 똑같이 환승하세요.<br>버스가 막히면 <b>GTX-A</b>도 있어요: 동탄 → 수서(약 20분) → 3호선 수서 → 양재(7정거장)·교대(9정거장).</div>`:"";
+ const alt=cur.o==="dt"?`<div class="alt"><b>동탄2·동탄역 쪽이면 M4434</b>: SRT 동탄역 정류장에서 타고 강남역 중앙차로에서 내려요. 평일 오후 기점(호수자이) 출발이 15:40 · 16:50 · 18:00이라 <b>16:50 차</b>(동탄역 정류장 약 17:00)를 타야 해요. 18:00 차는 늦어요. 강남역에서는 위와 똑같이 환승하세요.<br>버스가 막히면 <b>GTX-A</b>도 있어요: 동탄 → 수서(약 20분) → 3호선 수서 → 교대(9정거장).</div>`:"";
  document.getElementById("plan").innerHTML=`<div class="ph"><div><div class="sm">${O[cur.o].n} → ${r.name}</div><div class="big">${hm(ARR-t)} 출발</div></div><div class="sm">총 약 ${t}분 · ${O[cur.o].from}에서</div></div>
   <ol class="tl">${li}</ol>${alt}
   <div class="info"><span><b>${r.name}</b> · ${r.addr}</span><span>${r.hours}${r.tel?` · ☎ <b>${r.tel}</b>`:""}</span><span>${r.note}</span></div>
   <div class="links"><a class="pri" target="_blank" rel="noopener" href="${dir(cur.o,r)}">구글 지도 길찾기</a><a target="_blank" rel="noopener" href="${r.url}">${r.name} 지도</a></div>`;
- R.forEach((x,i)=>document.getElementById("th"+i).textContent=x.name);
- document.getElementById("sum").innerHTML=Object.entries(O).map(([k,o])=>`<tr><td>${o.n} <span style="color:var(--sub);font-size:12px">${o.how}</span></td>${R.map(x=>{const t=tot(steps(k,x));return `<td><b>${hm(ARR-t)}</b> · ${t}분</td>`}).join("")}</tr>`).join("");
+ document.getElementById("sum").innerHTML=Object.entries(O).map(([k,o])=>{const ss=steps(k,r),t=tot(ss);return `<tr><td>${o.n} <span style="color:var(--sub);font-size:12px">${o.how}</span></td><td><b>${hm(ARR-t)}</b></td><td>${t}분</td><td style="font-size:13px">${[...new Set(ss.filter(x=>x[0]!=="walk").map(x=>x[1]).filter(b=>b!=="환승"))].join(" → ")}</td></tr>`}).join("");
  if(window.__play)window.__play();}
 document.getElementById("replay").onclick=()=>{if(window.__play)window.__play()};
 document.getElementById("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur.o=b.dataset.o;save();render()};
@@ -175,8 +207,13 @@ function __gl(){const g=google.maps,dark=document.documentElement.dataset.theme?
  const ll=p=>({lat:p[0],lng:p[1]});
  const emo=(p,t,s,z)=>new g.Marker({map,position:ll(p),zIndex:z||1,icon:{path:g.SymbolPath.CIRCLE,scale:0},label:{text:t,fontSize:(s||20)+"px"}});
  const tag=(p,t)=>new g.Marker({map,position:ll(p),zIndex:5,icon:{path:g.SymbolPath.CIRCLE,scale:7,fillColor:css("--accent"),fillOpacity:1,strokeColor:"#fff",strokeWeight:2},label:{text:t,fontSize:"12px",fontWeight:"700",color:dark?"#eee9f3":"#1f1b26",className:"mklab"}});
+ (async()=>{const gal=document.getElementById("gal");try{const {Place}=await g.importLibrary("places");const p=new Place({id:"ChIJHQ1NommhfDURno6SXpXu-mI"});await p.fetchFields({fields:["photos"]});
+  const ph=p.photos||[],pick=ph.length===10?[2,0,1,7,8,3].map(i=>ph[i]):ph.slice(0,6);if(!pick.length)throw 0;gal.textContent="";
+  pick.forEach(x=>{const f=document.createElement("figure"),im=document.createElement("img");im.loading="lazy";im.alt="갯마을 음식 사진";im.src=x.getURI({maxWidth:800});f.appendChild(im);
+   const c=document.createElement("figcaption");const a=(x.authorAttributions||[])[0];c.append("사진: ");if(a){const l=document.createElement("a");l.textContent=a.displayName;if(/^https:/.test(a.uri))l.href=a.uri;l.target="_blank";l.rel="noopener";c.append(l)}c.append(" · Google 지도");f.appendChild(c);gal.appendChild(f)})}
+  catch(e){gal.innerHTML='<div class="ph0">사진을 불러오지 못했어요 · 위 갯마을 지도 링크에서 볼 수 있어요</div>'}})();
  R.forEach(r=>{const m=tag(r.ll,r.name.replace(/ \(.+\)/,""));m.addListener("click",()=>{cur.r=r.k;save();render()})});
- const startM={bc:emo(P.bucheon,"🏠",18),pg:emo(P.pangyo,"🏠",18),dt:emo(P.metapolis,"🏠",18)};
+ const startM={bc:emo(P.bucheon,"🏠",18),pg:emo(P.pangyo,"🏠",18),hy:emo(P.hanyang,"🏠",18),dt:emo(P.metapolis,"🏠",18)};
  let lines=[],mover=null,raf=0,run=0,tt=0;
  const toast=document.getElementById("toast");const say=s=>{toast.textContent=s;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2400)};
  const icon={l1:"🚇",l2:"🚇",l3:"🚇",sbd:"🚇",bus:"🚌",walk:"🚶"};
