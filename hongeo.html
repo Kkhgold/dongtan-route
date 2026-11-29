@@ -61,12 +61,19 @@ th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font
 th{font-size:12px;color:var(--sub);font-weight:500}
 tr:last-child td{border-bottom:0}
 td b{color:var(--accent)}
-#map{height:300px;border-radius:14px;border:1px solid var(--line);background:var(--soft)}
+.mapbox{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));}
+#map{height:44vh;min-height:280px;max-height:460px;background:var(--soft);border-bottom:1px solid var(--line)}
+.toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 14px;border-radius:20px;font-size:14px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1}
+.replay{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:12px;appearance:none;font:inherit;font-weight:700;font-size:13px;border:0;border-radius:20px;padding:8px 14px;background:var(--plum);color:var(--plum-ink);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
 .info{display:grid;gap:4px;font-size:13px;color:var(--sub)}
 .info b{color:var(--ink)}
 .foot{font-size:12px;color:var(--sub);display:grid;gap:4px}.foot p{margin:0}
 </style></head><body>
 <div class="wrap">
+<div class="mapbox"><div id="map"></div><div class="toast" id="toast"></div><button class="replay" id="replay">▶ 다시 재생</button></div>
 <header>
   <div class="eyebrow">12월 23일 (수) · 19:00 · 6명</div>
   <h1>교대·양재 홍어 모임</h1>
@@ -90,10 +97,6 @@ td b{color:var(--accent)}
   <div class="tbl"><table><thead><tr><th>출발</th><th id="th0"></th><th id="th1"></th><th id="th2"></th></tr></thead><tbody id="sum"></tbody></table></div>
 </section>
 
-<section class="sec" aria-labelledby="h-m">
-  <h2 id="h-m">위치</h2>
-  <div id="map"></div>
-</section>
 
 <footer class="foot">
   <p>평점·리뷰·영업시간·전화는 2026-11-29 구글 지도 기준이에요. 6명 자리는 미리 전화로 예약하세요.</p>
@@ -103,6 +106,13 @@ td b{color:var(--accent)}
 </div>
 
 <script>
+const P={bucheon:[37.48409,126.7828],sosa:[37.48275,126.79565],yeokgok:[37.48514,126.81162],onsu:[37.49215,126.82363],oryu:[37.4944,126.84455],gaebong:[37.4947,126.8585],guil:[37.49623,126.87091],guro:[37.50318,126.88204],sindorim:[37.50881,126.89121],
+daerim:[37.4925,126.89496],gudi:[37.48521,126.90159],sindaebang:[37.48752,126.91328],sillim:[37.48427,126.92968],bongcheon:[37.48248,126.94157],snu:[37.48121,126.95271],nakseongdae:[37.47712,126.96342],sadang:[37.47657,126.98165],bangbae:[37.48151,126.99764],seocho:[37.49184,127.00769],gyodae:[37.4934,127.0142],
+nambu:[37.48492,127.01629],yangjae:[37.48448,127.03405],pangyo:[37.39478,127.11116],cheonggye:[37.44821,127.05473],forest:[37.46991,127.0384],gangnam:[37.4979,127.0276],sinnonhyeon:[37.50472,127.02538],
+metapolis:[37.20242,127.06703],giheungdt:[37.21658,127.09722],singal:[37.29002,127.10366],jukjeon:[37.32634,127.10315],seoultg:[37.36523,127.10328],pangyoic:[37.39556,127.10299],geumto:[37.4205,127.0905],cgw:[37.448,127.056],yangjaeic:[37.46349,127.03972],seochoic:[37.48338,127.02608],kcc:[37.4900,127.0268],tworld:[37.49493,127.02892]};
+const G=ks=>ks.map(k=>typeof k==="string"?P[k]:k);
+const L1=G(["bucheon","sosa","yeokgok","onsu","oryu","gaebong","guil","guro","sindorim"]),L2=G(["sindorim","daerim","gudi","sindaebang","sillim","bongcheon","snu","nakseongdae","sadang","bangbae","seocho","gyodae"]);
+const BUS=G(["metapolis",[37.205,127.079],"giheungdt","singal","jukjeon","seoultg","pangyoic","geumto","cgw","yangjaeic","seochoic","kcc","sinnonhyeon","tworld"]);
 const ARR=18*60+50; // 18:50 도착 목표 (19:00 모임)
 const C={l1:"var(--l1)",l2:"var(--l2)",l3:"var(--l3)",sbd:"var(--sbd)",bus:"var(--bus)",walk:"var(--walk)"};
 const R=[
@@ -120,16 +130,16 @@ const O={
  pg:{n:"판교",how:"지하철",from:"판교역",q:"판교역"},
  dt:{n:"동탄",how:"버스",from:"메타폴리스 정류장",q:"메타폴리스 정류장 동탄"}};
 // 단계: [색, 배지, 제목, 설명, 분, 점선?]
-function steps(o,r){const w=["walk","도보",`${r.st} → ${r.name}`,r.walkTxt,r.walk,1];
- if(o==="bc"){const a=[["l1","1호선","부천역 승차","서울 방면 (용산·청량리행)",5],["l1","1호선","부천 → 신도림","8정거장 (소사·역곡·구로 경유)",18],["l2","환승","신도림에서 2호선","신림·사당 방면 승강장",6]];
-  if(r.st==="교대역")return [...a,["l2","2호선","신도림 → 교대","11정거장 (신림·사당·서초 경유)",23],w];
-  return [...a,["l2","2호선","신도림 → 교대","11정거장",23],["l3","환승","교대에서 3호선","양재·오금 방면 승강장",5],["l3","3호선","교대 → 양재","2정거장 (남부터미널 경유)",4],w];}
- if(o==="pg"){const a=[["sbd","신분당선","판교역 승차","강남·신사 방면",4],["sbd","신분당선","판교 → 양재","3정거장 (청계산입구·양재시민의숲 경유)",10]];
+function steps(o,r){const w=["walk","도보",`${r.st} → ${r.name}`,r.walkTxt,r.walk,1,[r.stLL,r.ll]];
+ if(o==="bc"){const a=[["l1","1호선","부천역 승차","서울 방면 (용산·청량리행)",5,0,[P.bucheon]],["l1","1호선","부천 → 신도림","8정거장 (소사·역곡·구로 경유)",18,0,L1],["l2","환승","신도림에서 2호선","신림·사당 방면 승강장",6,0,[P.sindorim]]];
+  if(r.st==="교대역")return [...a,["l2","2호선","신도림 → 교대","11정거장 (신림·사당·서초 경유)",23,0,L2],w];
+  return [...a,["l2","2호선","신도림 → 교대","11정거장",23,0,L2],["l3","환승","교대에서 3호선","양재·오금 방면 승강장",5,0,[P.gyodae]],["l3","3호선","교대 → 양재","2정거장 (남부터미널 경유)",4,0,G(["gyodae","nambu","yangjae"])],w];}
+ if(o==="pg"){const a=[["sbd","신분당선","판교역 승차","강남·신사 방면",4,0,[P.pangyo]],["sbd","신분당선","판교 → 양재","3정거장 (청계산입구·양재시민의숲 경유)",10,0,G(["pangyo","cheonggye","forest","yangjae"])]];
   if(r.st==="양재역")return [...a,w];
-  return [...a,["l3","환승","양재에서 3호선","교대·대화 방면 승강장",5],["l3","3호선","양재 → 교대","2정거장 (남부터미널 경유)",4],w];}
- const a=[["bus","M4403","메타폴리스(중) 정류장 승차","동탄1 · 신논현·강남역 방면 · 배차 5~30분",10],["bus","M4403","경부고속도로 → 강남역티월드 (종점) 하차","신논현역 지나 종점 · 연말 저녁엔 더 걸릴 수 있음",65,1]];
- if(r.st==="교대역")return [...a,["l2","환승","강남역 2호선","교대·사당 방면 승강장",7],["l2","2호선","강남 → 교대","1정거장",2],w];
- return [...a,["sbd","환승","강남역 신분당선","양재·광교 방면 승강장",7],["sbd","신분당선","강남 → 양재","1정거장",2],w];}
+  return [...a,["l3","환승","양재에서 3호선","교대·대화 방면 승강장",5,0,[P.yangjae]],["l3","3호선","양재 → 교대","2정거장 (남부터미널 경유)",4,0,G(["yangjae","nambu","gyodae"])],w];}
+ const a=[["bus","M4403","메타폴리스(중) 정류장 승차","동탄1 · 신논현·강남역 방면 · 배차 5~30분",10,0,[P.metapolis]],["bus","M4403","경부고속도로 → 강남역티월드 (종점) 하차","신논현역 지나 종점 · 연말 저녁엔 더 걸릴 수 있음",65,1,BUS]];
+ if(r.st==="교대역")return [...a,["l2","환승","강남역 2호선","교대·사당 방면 승강장",7,0,[P.tworld,P.gangnam]],["l2","2호선","강남 → 교대","1정거장",2,0,G(["gangnam","gyodae"])],w];
+ return [...a,["sbd","환승","강남역 신분당선","양재·광교 방면 승강장",7,0,[P.tworld,P.gangnam]],["sbd","신분당선","강남 → 양재","1정거장",2,0,G(["gangnam","yangjae"])],w];}
 const tot=s=>s.reduce((p,x)=>p+x[4],0);
 const hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`;
 const dir=(o,r)=>"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(O[o].q)+"&destination="+encodeURIComponent(r.name.replace(/ \(.+\)/,"")+" "+r.addr)+"&travelmode=transit";
@@ -152,20 +162,44 @@ function render(){
   <div class="links"><a class="pri" target="_blank" rel="noopener" href="${dir(cur.o,r)}">구글 지도 길찾기</a><a target="_blank" rel="noopener" href="${r.url}">${r.name} 지도</a></div>`;
  R.forEach((x,i)=>document.getElementById("th"+i).textContent=x.name);
  document.getElementById("sum").innerHTML=Object.entries(O).map(([k,o])=>`<tr><td>${o.n} <span style="color:var(--sub);font-size:12px">${o.how}</span></td>${R.map(x=>{const t=tot(steps(k,x));return `<td><b>${hm(ARR-t)}</b> · ${t}분</td>`}).join("")}</tr>`).join("");
- if(window.__hl)window.__hl(cur.r);}
+ if(window.__play)window.__play();}
+document.getElementById("replay").onclick=()=>{if(window.__play)window.__play()};
 document.getElementById("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur.o=b.dataset.o;save();render()};
 document.getElementById("rs").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur.r=b.dataset.r;save();render()};
 render();
 
-function __gl(){const g=google.maps,dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light";
- const map=new g.Map(document.getElementById("map"),{center:{lat:37.489,lng:127.026},zoom:14,gestureHandling:"cooperative",mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false,
+function __gl(){const g=google.maps,dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+ const map=new g.Map(document.getElementById("map"),{center:{lat:37.40,lng:127.0},zoom:10,gestureHandling:"greedy",mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false,
   styles:dark?[{elementType:"geometry",stylers:[{color:"#1f1b26"}]},{elementType:"labels.text.fill",stylers:[{color:"#a59eae"}]},{elementType:"labels.text.stroke",stylers:[{color:"#1f1b26"}]},{featureType:"road",elementType:"geometry",stylers:[{color:"#352e40"}]},{featureType:"water",elementType:"geometry",stylers:[{color:"#151a26"}]}]:null});
- const mk={};const b=new g.LatLngBounds();
- [["교대역",[37.4934,127.0142]],["양재역",[37.4844,127.0344]]].forEach(([n,p])=>{new g.Marker({map,position:{lat:p[0],lng:p[1]},label:{text:"🚇",fontSize:"18px"},title:n,icon:{path:g.SymbolPath.CIRCLE,scale:0}});b.extend({lat:p[0],lng:p[1]})});
- R.forEach(r=>{mk[r.k]=new g.Marker({map,position:{lat:r.ll[0],lng:r.ll[1]},title:r.name,label:{text:r.name.replace(/ \(.+\)/,""),fontSize:"12px",fontWeight:"700",color:dark?"#eee9f3":"#1f1b26"}});b.extend({lat:r.ll[0],lng:r.ll[1]});
-  mk[r.k].addListener("click",()=>{cur.r=r.k;save();render()})});
- map.fitBounds(b,40);
- window.__hl=k=>Object.entries(mk).forEach(([kk,m])=>m.setZIndex(kk===k?999:1));window.__hl(cur.r);}
+ const ll=p=>({lat:p[0],lng:p[1]});
+ const emo=(p,t,s,z)=>new g.Marker({map,position:ll(p),zIndex:z||1,icon:{path:g.SymbolPath.CIRCLE,scale:0},label:{text:t,fontSize:(s||20)+"px"}});
+ const tag=(p,t)=>new g.Marker({map,position:ll(p),zIndex:5,icon:{path:g.SymbolPath.CIRCLE,scale:7,fillColor:css("--accent"),fillOpacity:1,strokeColor:"#fff",strokeWeight:2},label:{text:t,fontSize:"12px",fontWeight:"700",color:dark?"#eee9f3":"#1f1b26",className:"mklab"}});
+ R.forEach(r=>{const m=tag(r.ll,r.name.replace(/ \(.+\)/,""));m.addListener("click",()=>{cur.r=r.k;save();render()})});
+ const startM={bc:emo(P.bucheon,"🏠",18),pg:emo(P.pangyo,"🏠",18),dt:emo(P.metapolis,"🏠",18)};
+ let lines=[],mover=null,raf=0,run=0,tt=0;
+ const toast=document.getElementById("toast");const say=s=>{toast.textContent=s;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2400)};
+ const icon={l1:"🚇",l2:"🚇",l3:"🚇",sbd:"🚇",bus:"🚌",walk:"🚶"};
+ const dist=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*.8);
+ function at(p,f){if(p.length<2)return p[0];let s=[],tot=0;for(let i=1;i<p.length;i++){const d=dist(p[i-1],p[i]);s.push(d);tot+=d}let t=f*tot;for(let i=0;i<s.length;i++){if(t<=s[i]){const k=s[i]?t/s[i]:0;return[p[i][0]+(p[i+1][0]-p[i][0])*k,p[i][1]+(p[i+1][1]-p[i][1])*k]}t-=s[i]}return p[p.length-1]}
+ const bnd=pts=>{const b=new g.LatLngBounds();pts.forEach(p=>b.extend(ll(p)));return b};
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ window.__play=function(){const my=++run;cancelAnimationFrame(raf);lines.forEach(l=>l.setMap(null));lines=[];if(mover)mover.setMap(null);
+  const r=R.find(x=>x.k===cur.r),s=steps(cur.o,r),all=[].concat(...s.map(x=>x[6]));
+  s.forEach(x=>{if(x[6].length>1)lines.push(new g.Polyline({map,path:x[6].map(ll),strokeColor:css(x[0]==="walk"?"--walk":"--"+x[0]),strokeOpacity:.25,strokeWeight:5,clickable:false}))});
+  map.fitBounds(bnd(all),40);
+  mover=emo(all[0],icon[s[0][0]],26,999);
+  const moving=s.filter(x=>x[6].length>1);let i=0,clock=ARR-tot(s);
+  function leg(){if(my!==run)return;const x=moving[i],col=css(x[0]==="walk"?"--walk":"--"+x[0]);
+   const t0=s.indexOf(x);const start=ARR-tot(s)+s.slice(0,t0).reduce((p,q)=>p+q[4],0);
+   say(`${hm(start)} ${x[1]} · ${x[2]}`);mover.setLabel({text:icon[x[0]],fontSize:"26px"});
+   if(x[0]==="walk"){map.fitBounds(bnd(x[6]),80);g.event.addListenerOnce(map,"idle",()=>{if(map.getZoom()>17)map.setZoom(17)})}else if(x[0]==="bus"||x[6].length>4)map.fitBounds(bnd(x[6]),50);else map.fitBounds(bnd(x[6]),90);
+   const tr=new g.Polyline({map,path:[],strokeColor:col,strokeOpacity:x[5]?0:1,strokeWeight:5,clickable:false,icons:x[5]?[{icon:{path:"M 0,-1 0,1",strokeOpacity:1,strokeColor:col,strokeWeight:4,scale:3},offset:"0",repeat:"12px"}]:[]});lines.push(tr);
+   const dur=reduce?1:Math.max(1600,Math.min(4200,x[4]*90));
+   setTimeout(()=>{const t1=performance.now(),pts=[];(function step(now){if(my!==run)return;const f=Math.min(1,(now-t1)/dur),q=at(x[6],f);pts.push(ll(q));tr.setPath(pts);mover.setPosition(ll(q));
+    if(f<1)raf=requestAnimationFrame(step);else{i++;if(i<moving.length)setTimeout(leg,500);else{say(`🐟 ${hm(ARR)} ${r.name} 도착! 19:00 모임`);mover.setLabel({text:"🙋",fontSize:"26px"});setTimeout(()=>{if(my===run){map.fitBounds(bnd(all),40)}},1800)}}})(t1)},700)}
+  setTimeout(leg,900)};
+ window.__play();}
 </script>
 <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAA9EFrNWCj6KPlz1Rna_ab950MeYht1uo&callback=__gl&loading=async&language=ko&region=KR"></script>
 </body></html>
