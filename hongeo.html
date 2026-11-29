@@ -3,12 +3,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>12/23 홍어 모임</title>
 <meta property="og:title" content="12/23(수) 19:00 홍어 모임 · 교대역 갯마을">
-<meta property="og:description" content="교대역 갯마을 · 부천·판교·한양대(지하철)·동탄(버스) 출발별 길안내와 출발 시각">
+<meta property="og:description" content="교대역 갯마을 · 부천·서현·한양대(지하철)·동탄(버스) 출발별 길안내와 출발 시각">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* 레이아웃: 출발지 탭 → 홍어집 선택 → 시간표(타임라인). 한 줄 세로 흐름 */
 :root{--bg:#f3f2f5;--card:#fff;--ink:#1f1b26;--sub:#625c6b;--line:#e0dce6;--plum:#4a2c5e;--plum-ink:#fff;--accent:#c4462b;--soft:#ece7f1;
- --l1:#0052a4;--l2:#00a84d;--l3:#ef7c1c;--sbd:#d4003b;--bus:#e60012;--walk:#8a8494;
+ --l1:#0052a4;--l2:#00a84d;--l3:#ef7c1c;--sbd:#d4003b;--bd:#f5a200;--bus:#e60012;--walk:#8a8494;
  --display:"Black Han Sans","IBM Plex Sans KR",system-ui,sans-serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141118;--card:#1d1923;--ink:#eee9f3;--sub:#a59eae;--line:#2f2938;--plum:#8a5fae;--plum-ink:#120e16;--accent:#ec7a5f;--soft:#26202e;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#141118;--card:#1d1923;--ink:#eee9f3;--sub:#a59eae;--line:#2f2938;--plum:#8a5fae;--plum-ink:#120e16;--accent:#ec7a5f;--soft:#26202e;color-scheme:dark}
@@ -90,7 +90,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <header>
   <div class="eyebrow">12월 23일 (수) · 19:00 · 6명</div>
   <h1>교대역 갯마을 홍어 모임</h1>
-  <p class="lede">장소는 <b>교대역 갯마을</b>(남도음식·홍어)이에요. <b>부천</b>·<b>판교</b>·<b>한양대</b>(지하철), <b>동탄</b>(버스) 출발 길안내예요. 출발지를 고르면 <b>몇 시에 나서야 18:50에 도착하는지</b> 보여 줘요.</p>
+  <p class="lede">장소는 <b>교대역 갯마을</b>(남도음식·홍어)이에요. <b>부천</b>·<b>서현</b>·<b>한양대</b>(지하철), <b>동탄</b>(버스) 출발 길안내예요. 출발지를 고르면 <b>몇 시에 나서야 18:50에 도착하는지</b> 보여 줘요.</p>
 </header>
 
 <section class="sec" aria-labelledby="h-o">
@@ -142,7 +142,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <script>
 const P={bucheon:[37.48409,126.7828],sosa:[37.48275,126.79565],yeokgok:[37.48514,126.81162],onsu:[37.49215,126.82363],oryu:[37.4944,126.84455],gaebong:[37.4947,126.8585],guil:[37.49623,126.87091],guro:[37.50318,126.88204],sindorim:[37.50881,126.89121],
-daerim:[37.4925,126.89496],gudi:[37.48521,126.90159],sindaebang:[37.48752,126.91328],sillim:[37.48427,126.92968],bongcheon:[37.48248,126.94157],snu:[37.48121,126.95271],nakseongdae:[37.47712,126.96342],sadang:[37.47657,126.98165],bangbae:[37.48151,126.99764],seocho:[37.49184,127.00769],gyodae:[37.4934,127.0142],
+daerim:[37.4925,126.89496],gudi:[37.48521,126.90159],sindaebang:[37.48752,126.91328],sillim:[37.48427,126.92968],bongcheon:[37.48248,126.94157],snu:[37.48121,126.95271],nakseongdae:[37.47712,126.96342],sadang:[37.47657,126.98165],bangbae:[37.48151,126.99764],seocho:[37.49184,127.00769],gyodae:[37.4934,127.0142],seohyeon:[37.3851,127.12339],sunae:[37.37842,127.11424],jeongja:[37.36719,127.10846],
 hanyang:[37.555596,127.043686],ttukseom:[37.54717,127.04742],seongsu:[37.54457,127.05592],konkuk:[37.5404,127.06925],guui:[37.537,127.08578],gangbyeon:[37.5351,127.09462],jamsilnaru:[37.5207,127.1037],jamsil:[37.51326,127.10013],jamsilsaenae:[37.5118,127.08612],sports:[37.51095,127.07361],samseong:[37.50887,127.06317],seolleung:[37.50444,127.04898],yeoksam:[37.50065,127.03643],
 nambu:[37.48492,127.01629],yangjae:[37.48448,127.03405],pangyo:[37.39478,127.11116],cheonggye:[37.44821,127.05473],forest:[37.46991,127.0384],gangnam:[37.4979,127.0276],sinnonhyeon:[37.50472,127.02538],
 metapolis:[37.20242,127.06703],giheungdt:[37.21658,127.09722],singal:[37.29002,127.10366],jukjeon:[37.32634,127.10315],seoultg:[37.36523,127.10328],pangyoic:[37.39556,127.10299],geumto:[37.4205,127.0905],cgw:[37.448,127.056],yangjaeic:[37.46349,127.03972],seochoic:[37.48338,127.02608],kcc:[37.4900,127.0268],tworld:[37.49493,127.02892]};
@@ -151,14 +151,14 @@ const L1=G(["bucheon","sosa","yeokgok","onsu","oryu","gaebong","guil","guro","si
 const L2E=G(["hanyang","ttukseom","seongsu","konkuk","guui","gangbyeon","jamsilnaru","jamsil","jamsilsaenae","sports","samseong","seolleung","yeoksam","gangnam","gyodae"]);
 const BUS=G(["metapolis",[37.205,127.079],"giheungdt","singal","jukjeon","seoultg","pangyoic","geumto","cgw","yangjaeic","seochoic","kcc","sinnonhyeon","tworld"]);
 const ARR=18*60+50; // 18:50 도착 목표 (19:00 모임)
-const C={l1:"var(--l1)",l2:"var(--l2)",l3:"var(--l3)",sbd:"var(--sbd)",bus:"var(--bus)",walk:"var(--walk)"};
+const C={l1:"var(--l1)",l2:"var(--l2)",l3:"var(--l3)",sbd:"var(--sbd)",bd:"var(--bd)",bus:"var(--bus)",walk:"var(--walk)"};
 const R=[
  {k:"gm",name:"갯마을",st:"교대역",stLL:[37.4934,127.0142],ll:[37.493763,127.016333],walk:4,walkTxt:"교대역에서 강남 방향(동쪽) 약 200m 골목",
   r:3.8,n:68,price:"1인 2만~5만 원 · 민어회 9만 원 (리뷰)",tel:"02-588-8991",hours:"영업시간은 전화로 확인",addr:"서초구 서초대로54길 9-10",
   note:"남도음식 전문 · 홍어회·삼합·홍어전, 꼬막, 제철 민어·병어·전어, 짱뚱어탕, 과메기 · 리뷰: '홍어전 최고 김치 최고', '토하젓 반찬이 일품', '화장실은 좀 불편'",url:"https://maps.google.com/?cid=7132275285198802590"}];
 const O={
  bc:{n:"부천",how:"지하철",from:"부천역",q:"부천역"},
- pg:{n:"판교",how:"지하철",from:"판교역",q:"판교역"},
+ sh:{n:"서현",how:"지하철",from:"서현역",q:"서현역"},
  hy:{n:"한양대",how:"지하철",from:"한양대역",q:"한양대역"},
  dt:{n:"동탄",how:"버스",from:"메타폴리스 정류장",q:"메타폴리스 정류장 동탄"}};
 // 단계: [색, 배지, 제목, 설명, 분, 점선?]
@@ -166,7 +166,7 @@ function steps(o,r){const w=["walk","도보",`${r.st} → ${r.name}`,r.walkTxt,r
  if(o==="bc"){const a=[["l1","1호선","부천역 승차","서울 방면 (용산·청량리행)",5,0,[P.bucheon]],["l1","1호선","부천 → 신도림","8정거장 (소사·역곡·구로 경유)",18,0,L1],["l2","환승","신도림에서 2호선","신림·사당 방면 승강장",6,0,[P.sindorim]]];
   if(r.st==="교대역")return [...a,["l2","2호선","신도림 → 교대","11정거장 (신림·사당·서초 경유)",23,0,L2],w];
   return [...a,["l2","2호선","신도림 → 교대","11정거장",23,0,L2],["l3","환승","교대에서 3호선","양재·오금 방면 승강장",5,0,[P.gyodae]],["l3","3호선","교대 → 양재","2정거장 (남부터미널 경유)",4,0,G(["gyodae","nambu","yangjae"])],w];}
- if(o==="pg"){const a=[["sbd","신분당선","판교역 승차","강남·신사 방면",4,0,[P.pangyo]],["sbd","신분당선","판교 → 양재","3정거장 (청계산입구·양재시민의숲 경유)",10,0,G(["pangyo","cheonggye","forest","yangjae"])]];
+ if(o==="sh"){const a=[["bd","수인분당선","서현역 승차","정자·수원 방면 (왕십리 반대쪽)",4,0,[P.seohyeon]],["bd","수인분당선","서현 → 정자","2정거장 (수내 경유)",4,0,G(["seohyeon","sunae","jeongja"])],["sbd","환승","정자에서 신분당선","강남·신사 방면 승강장",5,0,[P.jeongja]],["sbd","신분당선","정자 → 양재","4정거장 (판교·청계산입구·양재시민의숲 경유)",13,0,G(["jeongja","pangyo","cheonggye","forest","yangjae"])]];
   if(r.st==="양재역")return [...a,w];
   return [...a,["l3","환승","양재에서 3호선","교대·대화 방면 승강장",5,0,[P.yangjae]],["l3","3호선","양재 → 교대","2정거장 (남부터미널 경유)",4,0,G(["yangjae","nambu","gyodae"])],w];}
  if(o==="hy")return [["l2","2호선","한양대역 승차","성수·잠실·강남 방면 (외선)",4,0,[P.hanyang]],["l2","2호선","한양대 → 교대","14정거장 (성수·잠실·삼성·강남 경유) · 갈아타기 없음",30,0,L2E],w];
@@ -213,10 +213,10 @@ function __gl(){const g=google.maps,dark=document.documentElement.dataset.theme?
    const c=document.createElement("figcaption");const a=(x.authorAttributions||[])[0];c.append("사진: ");if(a){const l=document.createElement("a");l.textContent=a.displayName;if(/^https:/.test(a.uri))l.href=a.uri;l.target="_blank";l.rel="noopener";c.append(l)}c.append(" · Google 지도");f.appendChild(c);gal.appendChild(f)})}
   catch(e){gal.innerHTML='<div class="ph0">사진을 불러오지 못했어요 · 위 갯마을 지도 링크에서 볼 수 있어요</div>'}})();
  R.forEach(r=>{const m=tag(r.ll,r.name.replace(/ \(.+\)/,""));m.addListener("click",()=>{cur.r=r.k;save();render()})});
- const startM={bc:emo(P.bucheon,"🏠",18),pg:emo(P.pangyo,"🏠",18),hy:emo(P.hanyang,"🏠",18),dt:emo(P.metapolis,"🏠",18)};
+ const startM={bc:emo(P.bucheon,"🏠",18),sh:emo(P.seohyeon,"🏠",18),hy:emo(P.hanyang,"🏠",18),dt:emo(P.metapolis,"🏠",18)};
  let lines=[],mover=null,raf=0,run=0,tt=0;
  const toast=document.getElementById("toast");const say=s=>{toast.textContent=s;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2400)};
- const icon={l1:"🚇",l2:"🚇",l3:"🚇",sbd:"🚇",bus:"🚌",walk:"🚶"};
+ const icon={bd:"🚇",l1:"🚇",l2:"🚇",l3:"🚇",sbd:"🚇",bus:"🚌",walk:"🚶"};
  const dist=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*.8);
  function at(p,f){if(p.length<2)return p[0];let s=[],tot=0;for(let i=1;i<p.length;i++){const d=dist(p[i-1],p[i]);s.push(d);tot+=d}let t=f*tot;for(let i=0;i<s.length;i++){if(t<=s[i]){const k=s[i]?t/s[i]:0;return[p[i][0]+(p[i+1][0]-p[i][0])*k,p[i][1]+(p[i+1][1]-p[i][1])*k]}t-=s[i]}return p[p.length-1]}
  const bnd=pts=>{const b=new g.LatLngBounds();pts.forEach(p=>b.extend(ll(p)));return b};
